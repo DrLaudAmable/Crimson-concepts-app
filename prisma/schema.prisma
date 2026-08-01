@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProjectType {
+  WEDDING
+  PHOTOSHOOT
+  EVENT
+  BRANDING
+  OTHER
+}
+
+enum ProjectStatus {
+  INQUIRY
+  BOOKED
+  IN_PROGRESS
+  DELIVERED
+}
+
+enum MilestoneStatus {
+  DONE
+  CURRENT
+  UPCOMING
+}
+
+enum PaymentStatus {
+  PAID
+  DUE
+}
+
+model Client {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  phone        String?
+  passwordHash String
+  city         String?
+  createdAt    DateTime   @default(now())
+
+  projects     Project[]
+  feedback     Feedback[]
+}
+
+model Project {
+  id           String        @id @default(cuid())
+  clientId     String
+  client       Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  title        String
+  type         ProjectType
+  status       ProjectStatus @default(INQUIRY)
+  eventDate    DateTime?
+  location     String?
+
+  currency     String        @default("GHS")
+  totalAmount  Int           @default(0) // stored in minor-unit-free whole cedis for simplicity
+  amountPaid   Int           @default(0)
+
+  createdAt    DateTime      @default(now())
+
+  milestones   Milestone[]
+  payments     Payment[]
+  galleryItems GalleryItem[]
+  feedback     Feedback[]
+}
+
+model Milestone {
+  id          String          @id @default(cuid())
+  projectId   String
+  project     Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  title       String
+  description String?
+  dateLabel   String          // human label e.g. "Aug 22, 2026" or "Est. Sep 12"
+  status      MilestoneStatus
+  order       Int
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  projectId String
+  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  label     String
+  amount    Int
+  method    String?
+  status    PaymentStatus @default(DUE)
+  paidAt    DateTime?
+  dueLabel  String?
+}
+
+model GalleryItem {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  category  String   // e.g. "Engagement", "Wedding Day"
+  imageUrl  String?
+  isLocked  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+}

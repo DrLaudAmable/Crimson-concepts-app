@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  background-color: #faf6f0;
+  color: #141110;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-btn {
+  @apply rounded-pill bg-ink text-cream font-semibold text-sm py-4 text-center transition active:scale-[0.98];
+}
+
+.pill-btn-crimson {
+  @apply rounded-pill bg-crimson text-white font-semibold text-sm py-4 text-center shadow-pill transition active:scale-[0.98];
+}
+
+.pill-btn-outline {
+  @apply rounded-pill border border-line bg-white text-ink font-semibold text-sm py-4 text-center transition active:scale-[0.98];
+}
+
+.card {
+  @apply bg-white rounded-card shadow-card border border-line;
+}
+
+.input-field {
+  @apply w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-sm outline-none focus:border-crimson transition;
+}

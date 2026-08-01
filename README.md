@@ -1,0 +1,108 @@
+# Crimson Concepts — Client Portal
+
+Client onboarding & project-tracking app for Crimson Concepts (crimsonmoments.com).
+Next.js 14 (App Router) + Prisma + Neon Postgres + NextAuth.
+
+Clients log in to see their project timeline, payments (paid / remaining),
+gallery (with locked state for anything still in editing), and can leave feedback.
+
+---
+
+## 1. Local setup
+
+```bash
+npm install
+cp .env.example .env
+```
+
+Fill in `.env`:
+- `DATABASE_URL` / `DIRECT_URL` — from Neon (step 2 below)
+- `NEXTAUTH_SECRET` — run `openssl rand -base64 32`
+- `NEXTAUTH_URL` — `http://localhost:3000` for local dev
+
+Push the schema and seed a demo client:
+
+```bash
+npm run db:push
+npm run db:seed
+```
+
+Run it:
+
+```bash
+npm run dev
+```
+
+Demo login: `amara.boateng@email.com` / `password123`
+
+---
+
+## 2. Set up Neon
+
+1. Create a project at [console.neon.tech](https://console.neon.tech).
+2. On the project dashboard, open **Connection Details**.
+3. Copy the **pooled** connection string → `DATABASE_URL`.
+4. Toggle "pooled" off and copy the **direct** connection string → `DIRECT_URL`
+   (Prisma needs the direct one for `db push` / migrations; the app uses the
+   pooled one at runtime since Vercel functions are serverless).
+
+---
+
+## 3. Push to GitHub
+
+```bash
+git init
+git add .
+git commit -m "Crimson Concepts client portal"
+gh repo create crimson-concepts-app --private --source=. --push
+```
+
+(or create the repo on github.com and `git remote add origin <url> && git push -u origin main`)
+
+---
+
+## 4. Deploy on Vercel
+
+1. [vercel.com/new](https://vercel.com/new) → import the GitHub repo.
+2. Framework preset: Next.js (auto-detected).
+3. Add the same environment variables from `.env` in **Project Settings → Environment Variables**:
+   - `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_SECRET`
+   - `NEXTAUTH_URL` → set this to your production URL, e.g. `https://app.crimsonmoments.com`
+4. Deploy.
+5. After the first deploy, run the schema push against production once
+   (from your machine, with the production `.env` values loaded):
+   ```bash
+   npm run db:push
+   npm run db:seed   # optional — only if you want the demo client in prod
+   ```
+6. Point your domain (`app.crimsonmoments.com` or similar) at the Vercel
+   project under **Project Settings → Domains**.
+
+---
+
+## What's here
+
+- `prisma/schema.prisma` — Client, Project, Milestone, Payment, GalleryItem, Feedback
+- `src/app/login` — client sign-in
+- `src/app/(app)/...` — authenticated screens: dashboard, timeline, gallery,
+  payments, feedback, profile (all behind session check in `(app)/layout.tsx`)
+- `src/app/api/feedback`, `src/app/api/payments` — API routes
+- `src/lib/auth.ts` — NextAuth credentials provider (bcrypt-hashed passwords)
+
+## Not yet wired up (next steps)
+
+- **Real payments** — `src/app/api/payments/route.ts` has a stub. For Ghana,
+  [Paystack](https://paystack.com/docs/payments/accept-payments/) supports
+  Mobile Money + cards and is the natural fit; add `PAYSTACK_SECRET_KEY` and
+  implement the `transaction/initialize` call there.
+- **Real image uploads** — `GalleryItem.imageUrl` is ready to store a URL.
+  Wire up direct-to-storage uploads (Vercel Blob, Cloudflare R2, or
+  Cloudinary all work well) from your studio-side tooling.
+- **Studio/admin side** — this repo is the client-facing app only. You'll
+  want a small internal tool (or just Prisma Studio / a Neon SQL editor to
+  start) for your team to update milestones, mark payments received, and
+  upload galleries. Happy to scaffold that next.
+- **Signup flow** — clients are currently created for them (e.g. by your
+  team, or via the seed script) rather than self-registering, which fits an
+  onboarding flow where you're inviting a booked client. Add a signup page
+  if you'd rather they self-serve.
