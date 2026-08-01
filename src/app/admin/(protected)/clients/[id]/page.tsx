@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import ConfirmButton from "@/components/ConfirmButton";
 import {
@@ -19,7 +20,10 @@ import {
   addDocument,
   deleteDocument,
   sendNotification,
-  deleteNotification
+  deleteNotification,
+  revokeClientAccess,
+  restoreClientAccess,
+  deleteClient
 } from "@/app/admin/actions";
 
 export default async function ClientDetailPage({ params }: { params: { id: string } }) {
@@ -44,9 +48,45 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
 
   return (
     <div>
-      <div className="mb-6">
-        <div className="text-[11px] font-mono text-crimson mb-1">{client.email}</div>
-        <h2 className="font-display text-2xl">{client.name}</h2>
+      <Link href="/admin/clients" className="text-xs text-muted mb-4 inline-block">
+        ‹ All Clients
+      </Link>
+
+      <div className="flex items-start justify-between mb-6">
+        <div>
+          <div className="text-[11px] font-mono text-crimson mb-1">{client.email}</div>
+          <h2 className="font-display text-2xl">{client.name}</h2>
+          {!client.isActive && (
+            <span className="inline-block mt-2 text-[10px] font-mono text-crimson-dark bg-crimson-tint rounded-pill px-2.5 py-1">
+              Access revoked
+            </span>
+          )}
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          {client.isActive ? (
+            <form action={revokeClientAccess}>
+              <input type="hidden" name="clientId" value={client.id} />
+              <ConfirmButton
+                label="Revoke Access"
+                confirmText={`Revoke ${client.name}'s login access? They won't be able to sign in until you restore it.`}
+                className="text-[11px] font-semibold text-crimson-dark"
+              />
+            </form>
+          ) : (
+            <form action={restoreClientAccess}>
+              <input type="hidden" name="clientId" value={client.id} />
+              <button className="text-[11px] font-semibold text-crimson">Restore Access</button>
+            </form>
+          )}
+          <form action={deleteClient}>
+            <input type="hidden" name="clientId" value={client.id} />
+            <ConfirmButton
+              label="Delete Client"
+              confirmText={`Permanently delete ${client.name} and everything attached to them — moments, payments, gallery, documents? This cannot be undone.`}
+              className="text-[11px] text-muted underline"
+            />
+          </form>
+        </div>
       </div>
 
       {client.projects.map((project) => (

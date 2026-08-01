@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import Logomark from "@/components/Logomark";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -33,7 +34,8 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-cream flex flex-col justify-center px-7 py-16 max-w-md mx-auto">
       <div className="mb-10">
-        <div className="text-[11px] tracking-wide text-crimson font-mono font-medium mb-3">
+        <Logomark size={40} />
+        <div className="text-[11px] tracking-wide text-crimson font-mono font-medium mt-5 mb-3">
           Client Access
         </div>
         <h1 className="font-display text-3xl mb-2">Welcome back.</h1>

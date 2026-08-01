@@ -22,9 +22,21 @@ export default async function ClientsPage() {
             href={`/admin/clients/${c.id}`}
             className="flex items-center justify-between px-5 py-4 hover:bg-crimson-tint/40 transition"
           >
-            <div>
-              <div className="text-sm font-semibold">{c.name}</div>
-              <div className="text-xs text-muted">{c.email}</div>
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-ink text-cream flex items-center justify-center font-display text-xs flex-shrink-0">
+                {c.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
+              </div>
+              <div>
+                <div className="text-sm font-semibold flex items-center gap-2">
+                  {c.name}
+                  {!c.isActive && (
+                    <span className="text-[9px] font-mono text-crimson-dark bg-crimson-tint rounded-pill px-2 py-0.5">
+                      Revoked
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs text-muted">{c.email}</div>
+              </div>
             </div>
             <div className="text-xs font-mono text-muted">
               {c.projects.length} moment{c.projects.length !== 1 ? "s" : ""} ›

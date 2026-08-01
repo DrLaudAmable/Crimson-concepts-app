@@ -31,15 +31,15 @@ export default async function ProfilePage() {
         </div>
 
         <div className="card divide-y divide-line mb-4">
-          <Row href="/profile/bookings" label="My Bookings" />
-          <Row href="/profile/moodboards" label="Saved Moodboards" />
-          <Row href="/profile/documents" label="Contracts & Documents" />
-          <Row href="/profile/address" label="Delivery Address" />
+          <Row href="/profile/bookings" label="My Bookings" icon={<BookingsIcon />} />
+          <Row href="/profile/moodboards" label="Saved Moodboards" icon={<MoodboardIcon />} />
+          <Row href="/profile/documents" label="Contracts & Documents" icon={<DocsIcon />} />
+          <Row href="/profile/address" label="Delivery Address" icon={<AddressIcon />} />
         </div>
 
         <div className="card divide-y divide-line mb-6">
-          <Row href="/profile/notifications" label="Notifications" badge={unreadCount || undefined} />
-          <Row href="/profile/refer" label="Refer a Friend" />
+          <Row href="/profile/notifications" label="Notifications" icon={<BellIcon />} badge={unreadCount || undefined} />
+          <Row href="/profile/refer" label="Refer a Friend" icon={<ReferIcon />} />
           <div className="px-4 py-3.5">
             <SignOutButton />
           </div>
@@ -68,10 +68,23 @@ export default async function ProfilePage() {
   );
 }
 
-function Row({ href, label, badge }: { href: string; label: string; badge?: number }) {
+function Row({
+  href,
+  label,
+  icon,
+  badge
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+  badge?: number;
+}) {
   return (
-    <Link href={href} className="flex items-center justify-between px-4 py-3.5 text-sm">
-      <span>{label}</span>
+    <Link href={href} className="flex items-center justify-between px-4 py-3 text-sm">
+      <span className="flex items-center gap-3">
+        <span className="icon-badge">{icon}</span>
+        {label}
+      </span>
       <span className="flex items-center gap-2">
         {badge ? (
           <span className="text-[10px] font-mono bg-crimson text-white rounded-pill px-2 py-0.5">{badge}</span>
@@ -79,5 +92,54 @@ function Row({ href, label, badge }: { href: string; label: string; badge?: numb
         <span className="text-muted">›</span>
       </span>
     </Link>
+  );
+}
+
+function BookingsIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+      <rect x="3" y="4" width="14" height="12" rx="2" stroke="#a4293a" strokeWidth="1.4" />
+      <path d="M3 8h14" stroke="#a4293a" strokeWidth="1.4" />
+    </svg>
+  );
+}
+function MoodboardIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+      <path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" stroke="#a4293a" strokeWidth="1.1" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function DocsIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+      <path d="M5 2.5h7l3 3v12H5z" stroke="#a4293a" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M7.5 10h5M7.5 13h5" stroke="#a4293a" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+function AddressIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+      <path d="M10 2a6 6 0 016 6c0 4.5-6 10-6 10s-6-5.5-6-10a6 6 0 016-6z" stroke="#a4293a" strokeWidth="1.4" />
+      <circle cx="10" cy="8" r="2" stroke="#a4293a" strokeWidth="1.4" />
+    </svg>
+  );
+}
+function BellIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+      <path d="M5 8a5 5 0 0110 0c0 3.5 1.5 4.5 1.5 4.5h-13S5 11.5 5 8z" stroke="#a4293a" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M8.5 15a1.7 1.7 0 003 0" stroke="#a4293a" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+function ReferIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+      <circle cx="7" cy="6" r="2.5" stroke="#a4293a" strokeWidth="1.4" />
+      <circle cx="14" cy="12" r="2.5" stroke="#a4293a" strokeWidth="1.4" />
+      <path d="M9 7.5l3 3" stroke="#a4293a" strokeWidth="1.4" />
+    </svg>
   );
 }

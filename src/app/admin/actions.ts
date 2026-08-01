@@ -39,7 +39,27 @@ export async function createClient(formData: FormData) {
   revalidatePath("/admin/clients");
 }
 
-// ----- Projects -----
+// ----- Clients: access control -----
+export async function revokeClientAccess(formData: FormData) {
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.client.update({ where: { id: clientId }, data: { isActive: false } });
+  revalidatePath(`/admin/clients/${clientId}`);
+  revalidatePath("/admin/clients");
+}
+
+export async function restoreClientAccess(formData: FormData) {
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.client.update({ where: { id: clientId }, data: { isActive: true } });
+  revalidatePath(`/admin/clients/${clientId}`);
+  revalidatePath("/admin/clients");
+}
+
+export async function deleteClient(formData: FormData) {
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.client.delete({ where: { id: clientId } }); // cascades everything
+  revalidatePath("/admin/clients");
+  redirect("/admin/clients");
+}
 export async function createProject(formData: FormData) {
   const clientId = String(formData.get("clientId") || "");
   const title = String(formData.get("title") || "").trim();

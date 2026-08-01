@@ -22,6 +22,7 @@ export const authOptions: NextAuthOptions = {
           where: { email: credentials.email.toLowerCase().trim() }
         });
         if (!client) return null;
+        if (!client.isActive) return null;
 
         const valid = await bcrypt.compare(credentials.password, client.passwordHash);
         if (!valid) return null;

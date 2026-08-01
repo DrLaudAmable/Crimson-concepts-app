@@ -42,6 +42,7 @@ model Client {
   passwordHash    String
   city            String?
   deliveryAddress String?
+  isActive        Boolean    @default(true)
   createdAt       DateTime   @default(now())
 
   projects        Project[]

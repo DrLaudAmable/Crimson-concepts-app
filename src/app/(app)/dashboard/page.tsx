@@ -83,10 +83,10 @@ export default async function DashboardPage() {
         )}
 
         <div className="grid grid-cols-4 gap-2.5 mb-8">
-          <QuickLink href="/timeline" label="Timeline" />
-          <QuickLink href="/gallery" label="Gallery" />
-          <QuickLink href="/payments" label="Payments" />
-          <QuickLink href="/feedback" label="Feedback" />
+          <QuickLink href="/timeline" label="Timeline" icon="timeline" />
+          <QuickLink href="/gallery" label="Gallery" icon="gallery" />
+          <QuickLink href="/payments" label="Payments" icon="payments" />
+          <QuickLink href="/feedback" label="Feedback" icon="feedback" />
         </div>
 
         {others.length > 0 && (
@@ -112,10 +112,37 @@ export default async function DashboardPage() {
   );
 }
 
-function QuickLink({ href, label }: { href: string; label: string }) {
+const quickIcons: Record<string, React.ReactNode> = {
+  timeline: (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="7.3" stroke="#a4293a" strokeWidth="1.5" />
+      <path d="M10 6.2v4l3 1.9" stroke="#a4293a" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  ),
+  gallery: (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+      <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="#a4293a" strokeWidth="1.5" />
+      <path d="M2.5 13.2l4-4 3 3 4-5 3.5 4.5" stroke="#a4293a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  payments: (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+      <rect x="2.5" y="5" width="15" height="10.5" rx="2" stroke="#a4293a" strokeWidth="1.5" />
+      <path d="M2.5 8.5h15" stroke="#a4293a" strokeWidth="1.5" />
+    </svg>
+  ),
+  feedback: (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+      <path d="M3 4.3h14v9H8.3l-4.3 4v-4H3v-9z" stroke="#a4293a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+};
+
+function QuickLink({ href, label, icon }: { href: string; label: string; icon: string }) {
   return (
-    <Link href={href} className="card flex flex-col items-center justify-center gap-1.5 py-4 text-xs font-semibold text-ink">
-      {label}
+    <Link href={href} className="card flex flex-col items-center justify-center gap-2 py-4">
+      <div className="icon-badge">{quickIcons[icon]}</div>
+      <span className="text-[11px] font-semibold text-ink">{label}</span>
     </Link>
   );
 }

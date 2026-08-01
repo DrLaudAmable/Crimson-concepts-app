@@ -17,10 +17,13 @@ body {
 
 .pill-btn {
   @apply rounded-pill bg-ink text-cream font-semibold text-sm py-4 text-center transition active:scale-[0.98];
+  box-shadow: 0 10px 22px -10px rgba(20, 17, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .pill-btn-crimson {
-  @apply rounded-pill bg-crimson text-white font-semibold text-sm py-4 text-center shadow-pill transition active:scale-[0.98];
+  @apply rounded-pill text-white font-semibold text-sm py-4 text-center transition active:scale-[0.98];
+  background: linear-gradient(155deg, #b6394a 0%, #a4293a 55%, #7c1f2b 100%);
+  box-shadow: 0 12px 26px -10px rgba(164, 41, 58, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .pill-btn-outline {
@@ -28,9 +31,15 @@ body {
 }
 
 .card {
-  @apply bg-white rounded-card shadow-card border border-line;
+  @apply bg-white rounded-card border border-line;
+  box-shadow: 0 4px 10px -6px rgba(20, 17, 16, 0.06), 0 16px 34px -16px rgba(20, 17, 16, 0.14);
 }
 
 .input-field {
   @apply w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-sm outline-none focus:border-crimson transition;
+}
+
+.icon-badge {
+  @apply w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0;
+  background: var(--badge-bg, #fbecee);
 }

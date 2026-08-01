@@ -1,10 +1,12 @@
 import { loginAdmin } from "@/app/admin/actions";
+import Logomark from "@/components/Logomark";
 
 export default function AdminLoginPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
     <main className="min-h-screen bg-cream flex flex-col justify-center px-7 max-w-md mx-auto">
       <div className="mb-8">
-        <div className="text-[11px] font-mono text-crimson font-medium mb-2">Studio Access</div>
+        <Logomark size={36} />
+        <div className="text-[11px] font-mono text-crimson font-medium mt-5 mb-2">Studio Access</div>
         <h1 className="font-display text-3xl mb-2">Crimson Studio</h1>
         <p className="text-sm text-muted">Internal tool — manage clients, moments, and payments.</p>
       </div>
