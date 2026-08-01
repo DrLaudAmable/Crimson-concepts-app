@@ -1,17 +1,25 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import ConfirmButton from "@/components/ConfirmButton";
 import {
   createProject,
   updateProjectStatus,
+  deleteProject,
   addMilestone,
   updateMilestoneStatus,
+  deleteMilestone,
   addPayment,
   markPaymentPaid,
+  deletePayment,
   addGalleryItem,
   toggleGalleryLock,
+  deleteGalleryItem,
   addMoodboard,
+  deleteMoodboard,
   addDocument,
-  sendNotification
+  deleteDocument,
+  sendNotification,
+  deleteNotification
 } from "@/app/admin/actions";
 
 export default async function ClientDetailPage({ params }: { params: { id: string } }) {
@@ -48,21 +56,32 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
               <div className="text-[11px] font-mono text-crimson">{project.type}</div>
               <div className="font-display text-lg">{project.title}</div>
             </div>
-            <form action={updateProjectStatus} className="flex items-center gap-2">
-              <input type="hidden" name="projectId" value={project.id} />
-              <input type="hidden" name="clientId" value={client.id} />
-              <select
-                name="status"
-                defaultValue={project.status}
-                className="text-xs border border-line rounded-pill px-3 py-1.5 bg-white"
-              >
-                <option value="INQUIRY">Inquiry</option>
-                <option value="BOOKED">Booked</option>
-                <option value="IN_PROGRESS">In progress</option>
-                <option value="DELIVERED">Delivered</option>
-              </select>
-              <button className="text-[11px] font-semibold text-crimson">Save</button>
-            </form>
+            <div className="flex flex-col items-end gap-2">
+              <form action={updateProjectStatus} className="flex items-center gap-2">
+                <input type="hidden" name="projectId" value={project.id} />
+                <input type="hidden" name="clientId" value={client.id} />
+                <select
+                  name="status"
+                  defaultValue={project.status}
+                  className="text-xs border border-line rounded-pill px-3 py-1.5 bg-white"
+                >
+                  <option value="INQUIRY">Inquiry</option>
+                  <option value="BOOKED">Booked</option>
+                  <option value="IN_PROGRESS">In progress</option>
+                  <option value="DELIVERED">Delivered</option>
+                </select>
+                <button className="text-[11px] font-semibold text-crimson">Save</button>
+              </form>
+              <form action={deleteProject}>
+                <input type="hidden" name="projectId" value={project.id} />
+                <input type="hidden" name="clientId" value={client.id} />
+                <ConfirmButton
+                  label="Delete moment"
+                  confirmText={`Delete "${project.title}" and everything in it — timeline, payments, gallery? This can't be undone.`}
+                  className="text-[10.5px] text-muted underline"
+                />
+              </form>
+            </div>
           </div>
 
           <div className="text-xs text-muted mb-5">
@@ -73,25 +92,32 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
           {/* Milestones */}
           <Section title="Timeline">
             {project.milestones.map((m) => (
-              <div key={m.id} className="flex items-center justify-between py-2 border-b border-line last:border-0">
+              <div key={m.id} className="flex items-center justify-between py-2 border-b border-line last:border-0 gap-2">
                 <div>
                   <div className="text-sm">{m.title}</div>
                   <div className="text-[10.5px] font-mono text-muted">{m.dateLabel}</div>
                 </div>
-                <form action={updateMilestoneStatus} className="flex items-center gap-1.5">
-                  <input type="hidden" name="milestoneId" value={m.id} />
-                  <input type="hidden" name="clientId" value={client.id} />
-                  <select
-                    name="status"
-                    defaultValue={m.status}
-                    className="text-[11px] border border-line rounded-pill px-2.5 py-1 bg-white"
-                  >
-                    <option value="UPCOMING">Upcoming</option>
-                    <option value="CURRENT">Current</option>
-                    <option value="DONE">Done</option>
-                  </select>
-                  <button className="text-[10.5px] font-semibold text-crimson">Save</button>
-                </form>
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <form action={updateMilestoneStatus} className="flex items-center gap-1.5">
+                    <input type="hidden" name="milestoneId" value={m.id} />
+                    <input type="hidden" name="clientId" value={client.id} />
+                    <select
+                      name="status"
+                      defaultValue={m.status}
+                      className="text-[11px] border border-line rounded-pill px-2.5 py-1 bg-white"
+                    >
+                      <option value="UPCOMING">Upcoming</option>
+                      <option value="CURRENT">Current</option>
+                      <option value="DONE">Done</option>
+                    </select>
+                    <button className="text-[10.5px] font-semibold text-crimson">Save</button>
+                  </form>
+                  <form action={deleteMilestone}>
+                    <input type="hidden" name="id" value={m.id} />
+                    <input type="hidden" name="clientId" value={client.id} />
+                    <ConfirmButton label="✕" confirmText={`Delete "${m.title}"?`} className="text-[13px] text-muted px-1" />
+                  </form>
+                </div>
               </div>
             ))}
             <details className="mt-3">
@@ -115,28 +141,40 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
           {/* Payments */}
           <Section title="Payments">
             {project.payments.map((p) => (
-              <div key={p.id} className="flex items-center justify-between py-2 border-b border-line last:border-0">
+              <div key={p.id} className="flex items-center justify-between py-2 border-b border-line last:border-0 gap-2">
                 <div>
                   <div className="text-sm">{p.label}</div>
                   <div className="text-[10.5px] font-mono text-muted">
                     GHS {p.amount.toLocaleString()} · {p.status === "PAID" ? p.method : p.dueLabel}
                   </div>
                 </div>
-                {p.status === "DUE" ? (
-                  <form action={markPaymentPaid} className="flex items-center gap-1.5">
-                    <input type="hidden" name="paymentId" value={p.id} />
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  {p.status === "DUE" ? (
+                    <form action={markPaymentPaid} className="flex items-center gap-1.5">
+                      <input type="hidden" name="paymentId" value={p.id} />
+                      <input type="hidden" name="projectId" value={project.id} />
+                      <input type="hidden" name="clientId" value={client.id} />
+                      <select name="method" className="text-[11px] border border-line rounded-pill px-2 py-1 bg-white">
+                        <option>Mobile Money</option>
+                        <option>Bank Transfer</option>
+                        <option>Cash</option>
+                      </select>
+                      <button className="text-[11px] font-semibold text-crimson">Mark paid</button>
+                    </form>
+                  ) : (
+                    <span className="text-[10.5px] font-mono text-muted">Paid</span>
+                  )}
+                  <form action={deletePayment}>
+                    <input type="hidden" name="id" value={p.id} />
                     <input type="hidden" name="projectId" value={project.id} />
                     <input type="hidden" name="clientId" value={client.id} />
-                    <select name="method" className="text-[11px] border border-line rounded-pill px-2 py-1 bg-white">
-                      <option>Mobile Money</option>
-                      <option>Bank Transfer</option>
-                      <option>Cash</option>
-                    </select>
-                    <button className="text-[11px] font-semibold text-crimson">Mark paid</button>
+                    <ConfirmButton
+                      label="✕"
+                      confirmText={`Delete "${p.label}"? ${p.status === "PAID" ? "This will also subtract it from the amount paid." : ""}`}
+                      className="text-[13px] text-muted px-1"
+                    />
                   </form>
-                ) : (
-                  <span className="text-[10.5px] font-mono text-muted">Paid</span>
-                )}
+                </div>
               </div>
             ))}
             <details className="mt-3">
@@ -158,20 +196,27 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
 
           {/* Gallery */}
           <Section title="Gallery" last>
-            <div className="flex flex-wrap gap-2 mb-3">
+            <div className="flex flex-col gap-2 mb-3">
               {project.galleryItems.map((g) => (
-                <form key={g.id} action={toggleGalleryLock}>
-                  <input type="hidden" name="itemId" value={g.id} />
-                  <input type="hidden" name="clientId" value={client.id} />
-                  <input type="hidden" name="currentlyLocked" value={String(g.isLocked)} />
-                  <button
-                    className={`text-[10.5px] font-mono px-2.5 py-1 rounded-pill border ${
-                      g.isLocked ? "border-line text-muted" : "border-crimson text-crimson"
-                    }`}
-                  >
-                    {g.category} · {g.isLocked ? "Locked" : "Visible"}
-                  </button>
-                </form>
+                <div key={g.id} className="flex items-center gap-1.5">
+                  <form action={toggleGalleryLock} className="flex-1">
+                    <input type="hidden" name="itemId" value={g.id} />
+                    <input type="hidden" name="clientId" value={client.id} />
+                    <input type="hidden" name="currentlyLocked" value={String(g.isLocked)} />
+                    <button
+                      className={`w-full text-left text-[10.5px] font-mono px-2.5 py-1.5 rounded-pill border ${
+                        g.isLocked ? "border-line text-muted" : "border-crimson text-crimson"
+                      }`}
+                    >
+                      {g.category} · {g.isLocked ? "Locked" : "Visible"}
+                    </button>
+                  </form>
+                  <form action={deleteGalleryItem}>
+                    <input type="hidden" name="id" value={g.id} />
+                    <input type="hidden" name="clientId" value={client.id} />
+                    <ConfirmButton label="✕" confirmText={`Delete "${g.category}" gallery card?`} className="text-[13px] text-muted px-1" />
+                  </form>
+                </div>
               ))}
             </div>
             <details>
@@ -180,7 +225,8 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
                 <input type="hidden" name="projectId" value={project.id} />
                 <input type="hidden" name="clientId" value={client.id} />
                 <input className="input-field !py-2 text-sm" name="category" placeholder="Category, e.g. Wedding Day" required />
-                <input className="input-field !py-2 text-sm" name="imageUrl" placeholder="Image URL (optional for now)" />
+                <input className="input-field !py-2 text-sm" name="imageUrl" placeholder="Cover image URL (optional)" />
+                <input className="input-field !py-2 text-sm" name="externalUrl" placeholder="Full gallery link (Pixieset, portfolio site, etc.)" />
                 <label className="flex items-center gap-2 text-xs text-muted">
                   <input type="checkbox" name="isLocked" defaultChecked /> Still editing (hide from client for now)
                 </label>
@@ -192,10 +238,10 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
       ))}
 
       <div className="card p-5">
-        <h3 className="text-sm font-semibold mb-4">Add a New Project</h3>
+        <h3 className="text-sm font-semibold mb-4">Add a New Moment</h3>
         <form action={createProject} className="space-y-3">
           <input type="hidden" name="clientId" value={client.id} />
-          <input className="input-field" name="title" placeholder="Project title, e.g. Amara & Kwame" required />
+          <input className="input-field" name="title" placeholder="Moment title, e.g. Amara & Kwame" required />
           <div className="grid grid-cols-2 gap-3">
             <select name="type" className="input-field" defaultValue="WEDDING">
               <option value="WEDDING">Wedding</option>
@@ -208,7 +254,7 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
           </div>
           <input className="input-field" name="location" placeholder="Location (optional)" />
           <input className="input-field" name="totalAmount" type="number" placeholder="Total amount (GHS)" required />
-          <button className="pill-btn-crimson w-full">Add Project</button>
+          <button className="pill-btn-crimson w-full">Add Moment</button>
         </form>
       </div>
 
@@ -217,8 +263,13 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
 
         <Section title="Moodboards">
           {client.moodboards.map((m) => (
-            <div key={m.id} className="text-xs py-1.5 border-b border-line last:border-0">
-              {m.title}
+            <div key={m.id} className="flex items-center justify-between py-1.5 border-b border-line last:border-0">
+              <span className="text-xs">{m.title}</span>
+              <form action={deleteMoodboard}>
+                <input type="hidden" name="id" value={m.id} />
+                <input type="hidden" name="clientId" value={client.id} />
+                <ConfirmButton label="✕" confirmText={`Delete moodboard "${m.title}"?`} className="text-[13px] text-muted px-1" />
+              </form>
             </div>
           ))}
           <details className="mt-3">
@@ -235,8 +286,13 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
 
         <Section title="Documents">
           {client.documents.map((d) => (
-            <div key={d.id} className="text-xs py-1.5 border-b border-line last:border-0">
-              {d.title}
+            <div key={d.id} className="flex items-center justify-between py-1.5 border-b border-line last:border-0">
+              <span className="text-xs">{d.title}</span>
+              <form action={deleteDocument}>
+                <input type="hidden" name="id" value={d.id} />
+                <input type="hidden" name="clientId" value={client.id} />
+                <ConfirmButton label="✕" confirmText={`Delete document "${d.title}"?`} className="text-[13px] text-muted px-1" />
+              </form>
             </div>
           ))}
           <details className="mt-3">
@@ -252,8 +308,17 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
 
         <Section title="Notifications" last>
           {client.notifications.map((n) => (
-            <div key={n.id} className="text-xs py-1.5 border-b border-line last:border-0">
-              {n.message}
+            <div key={n.id} className="flex items-center justify-between py-1.5 border-b border-line last:border-0 gap-2">
+              <span className="text-xs">{n.message}</span>
+              <form action={deleteNotification}>
+                <input type="hidden" name="id" value={n.id} />
+                <input type="hidden" name="clientId" value={client.id} />
+                <ConfirmButton
+                  label="✕"
+                  confirmText="Delete this notification? If it was already sent, this only removes it from their list."
+                  className="text-[13px] text-muted px-1 flex-shrink-0"
+                />
+              </form>
             </div>
           ))}
           <details className="mt-3">

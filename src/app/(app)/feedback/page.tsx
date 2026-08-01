@@ -20,6 +20,17 @@ export default async function FeedbackPage() {
       </header>
 
       <div className="px-6">
+        <h3 className="text-sm font-semibold text-muted mb-3">Loved working with us?</h3>
+        <p className="text-xs text-muted mb-3 leading-relaxed">
+          A public review helps other couples and clients find us — it means a lot.
+        </p>
+        <div className="grid grid-cols-3 gap-2.5 mb-8">
+          <ReviewLink href={process.env.GOOGLE_REVIEW_URL} label="Google" />
+          <ReviewLink href={process.env.APPLE_REVIEW_URL} label="Apple" />
+          <ReviewLink href={process.env.BING_REVIEW_URL} label="Bing" />
+        </div>
+
+        <h3 className="text-sm font-semibold text-muted mb-3">Send Private Feedback</h3>
         <FeedbackForm projectId={project?.id} projectTitle={project?.title} />
 
         {pastFeedback.length > 0 && (
@@ -38,5 +49,22 @@ export default async function FeedbackPage() {
         )}
       </div>
     </div>
+  );
+}
+
+function ReviewLink({ href, label }: { href?: string; label: string }) {
+  if (!href) {
+    return (
+      <div className="card py-3.5 flex flex-col items-center gap-1 opacity-40">
+        <span className="text-xs font-semibold">{label}</span>
+        <span className="text-[9px] text-muted">Not set up</span>
+      </div>
+    );
+  }
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="card py-3.5 flex flex-col items-center gap-1">
+      <span className="text-xs font-semibold">{label}</span>
+      <span className="text-[9px] text-crimson">Leave a review ↗</span>
+    </a>
   );
 }

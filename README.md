@@ -119,10 +119,18 @@ to maintain.
   [Paystack](https://paystack.com/docs/payments/accept-payments/) supports
   Mobile Money + cards and is the natural fit; add `PAYSTACK_SECRET_KEY` and
   implement the `transaction/initialize` call there.
-- **Real image uploads** — the admin gallery form takes a pasted image URL
-  for now. Wire up direct-to-storage uploads (Vercel Blob, Cloudflare R2, or
-  Cloudinary all work well) so your team can drag-and-drop instead of
-  hosting images elsewhere first.
+- **Full galleries live elsewhere** — the Gallery page now shows one cover
+  card per category that links out to `externalUrl` (Pixieset, your
+  portfolio site, etc.) rather than hosting photos itself. Set that link
+  from `/admin` when a gallery's ready.
+- **Public reviews** — the Feedback page shows Google / Apple / Bing review
+  buttons driven by `GOOGLE_REVIEW_URL`, `APPLE_REVIEW_URL`,
+  `BING_REVIEW_URL`. Unset ones show as greyed-out "Not set up" — add the
+  real links from your business profiles when you have them.
+- **One-time code login** — discussed but not built yet; needs an email
+  or SMS sending service wired in first.
+- **Referral tracking** — the Refer a Friend link is generated and
+  copyable, but nothing currently records who was referred by whom.
 - **Per-person studio logins** — `/admin` currently uses one shared
   password for your whole team (fine to start, but no per-person audit
   trail). Worth upgrading to individual admin accounts once your team grows.

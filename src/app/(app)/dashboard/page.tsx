@@ -44,7 +44,7 @@ export default async function DashboardPage() {
       </header>
 
       <div className="px-6">
-        <h3 className="text-sm font-semibold text-muted mb-3">Current Project</h3>
+        <h3 className="text-sm font-semibold text-muted mb-3">Current Moment</h3>
 
         {primary ? (
           <div className="card p-6 mb-4">
@@ -79,7 +79,7 @@ export default async function DashboardPage() {
             )}
           </div>
         ) : (
-          <div className="card p-6 mb-4 text-sm text-muted">No active projects yet.</div>
+          <div className="card p-6 mb-4 text-sm text-muted">No active moments yet.</div>
         )}
 
         <div className="grid grid-cols-4 gap-2.5 mb-8">

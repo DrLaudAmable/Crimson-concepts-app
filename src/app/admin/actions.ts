@@ -170,12 +170,13 @@ export async function addGalleryItem(formData: FormData) {
   const clientId = String(formData.get("clientId") || "");
   const category = String(formData.get("category") || "").trim();
   const imageUrl = String(formData.get("imageUrl") || "").trim();
+  const externalUrl = String(formData.get("externalUrl") || "").trim();
   const isLocked = formData.get("isLocked") === "on";
 
   if (!projectId || !category) return;
 
   await prisma.galleryItem.create({
-    data: { projectId, category, imageUrl: imageUrl || null, isLocked }
+    data: { projectId, category, imageUrl: imageUrl || null, externalUrl: externalUrl || null, isLocked }
   });
 
   revalidatePath(`/admin/clients/${clientId}`);
@@ -232,5 +233,64 @@ export async function sendNotification(formData: FormData) {
 
   await prisma.notification.create({ data: { clientId, message } });
 
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+export async function deleteNotification(formData: FormData) {
+  const id = String(formData.get("id") || "");
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.notification.delete({ where: { id } });
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+// ----- Deletes / undo -----
+export async function deleteProject(formData: FormData) {
+  const projectId = String(formData.get("projectId") || "");
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.project.delete({ where: { id: projectId } }); // cascades milestones, payments, gallery
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+export async function deleteMilestone(formData: FormData) {
+  const id = String(formData.get("id") || "");
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.milestone.delete({ where: { id } });
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+export async function deletePayment(formData: FormData) {
+  const id = String(formData.get("id") || "");
+  const projectId = String(formData.get("projectId") || "");
+  const clientId = String(formData.get("clientId") || "");
+
+  const payment = await prisma.payment.findUnique({ where: { id } });
+  if (payment?.status === "PAID") {
+    await prisma.project.update({
+      where: { id: projectId },
+      data: { amountPaid: { decrement: payment.amount } }
+    });
+  }
+  await prisma.payment.delete({ where: { id } });
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+export async function deleteGalleryItem(formData: FormData) {
+  const id = String(formData.get("id") || "");
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.galleryItem.delete({ where: { id } });
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+export async function deleteMoodboard(formData: FormData) {
+  const id = String(formData.get("id") || "");
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.moodboard.delete({ where: { id } });
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+export async function deleteDocument(formData: FormData) {
+  const id = String(formData.get("id") || "");
+  const clientId = String(formData.get("clientId") || "");
+  await prisma.document.delete({ where: { id } });
   revalidatePath(`/admin/clients/${clientId}`);
 }

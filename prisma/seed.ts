@@ -49,11 +49,8 @@ async function main() {
       },
       galleryItems: {
         create: [
-          { category: "Engagement", imageUrl: null, isLocked: false },
-          { category: "Engagement", imageUrl: null, isLocked: false },
-          { category: "Engagement", imageUrl: null, isLocked: false },
-          { category: "Wedding Day", imageUrl: null, isLocked: true },
-          { category: "Wedding Day", imageUrl: null, isLocked: true }
+          { category: "Engagement", imageUrl: null, externalUrl: "https://crimsonmoments.com/portfolio/amara-engagement", isLocked: false },
+          { category: "Wedding Day", imageUrl: null, externalUrl: null, isLocked: true }
         ]
       }
     }

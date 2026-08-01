@@ -27,7 +27,7 @@ export default async function ClientsPage() {
               <div className="text-xs text-muted">{c.email}</div>
             </div>
             <div className="text-xs font-mono text-muted">
-              {c.projects.length} project{c.projects.length !== 1 ? "s" : ""} ›
+              {c.projects.length} moment{c.projects.length !== 1 ? "s" : ""} ›
             </div>
           </Link>
         ))}

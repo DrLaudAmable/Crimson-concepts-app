@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("amara.boateng@email.com");
-  const [password, setPassword] = useState("password123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -38,7 +38,7 @@ export default function LoginPage() {
         </div>
         <h1 className="font-display text-3xl mb-2">Welcome back.</h1>
         <p className="text-sm text-muted">
-          Sign in to view your project, gallery, and payments.
+          Sign in to view your moments, gallery, and payments.
         </p>
       </div>
 
@@ -51,6 +51,7 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@email.com"
+            autoComplete="email"
             required
           />
         </div>
@@ -62,6 +63,7 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
+            autoComplete="current-password"
             required
           />
         </div>
@@ -75,13 +77,29 @@ export default function LoginPage() {
 
       <p className="text-center text-sm text-muted mt-8">
         New client?{" "}
-        <a href="mailto:hello@crimsonmoments.com" className="text-crimson font-semibold">
+        <a href="mailto:info@crimsonmoments.com" className="text-crimson font-semibold">
           Get in touch with our studio
         </a>
       </p>
 
-      <p className="text-center text-[11px] text-muted mt-16 font-mono">
-        crimsonmoments.com
+      <div className="flex items-center justify-center gap-5 mt-5">
+        <a href="mailto:info@crimsonmoments.com" className="text-[11px] text-muted">
+          Email
+        </a>
+        <span className="text-line">·</span>
+        <a href="https://wa.me/233556118361" target="_blank" rel="noopener noreferrer" className="text-[11px] text-muted">
+          WhatsApp
+        </a>
+        <span className="text-line">·</span>
+        <a href="tel:+233556118361" className="text-[11px] text-muted">
+          Call
+        </a>
+      </div>
+
+      <p className="text-center text-[11px] text-muted mt-14 font-mono">
+        <a href="https://crimsonmoments.com" target="_blank" rel="noopener noreferrer">
+          crimsonmoments.com
+        </a>
       </p>
     </main>
   );

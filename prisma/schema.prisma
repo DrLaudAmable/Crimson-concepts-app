@@ -100,14 +100,15 @@ model Payment {
 }
 
 model GalleryItem {
-  id        String   @id @default(cuid())
-  projectId String
-  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
-  category  String   // e.g. "Engagement", "Wedding Day"
-  imageUrl  String?
-  isLocked  Boolean  @default(true)
-  createdAt DateTime @default(now())
+  category    String   // e.g. "Engagement", "Wedding Day" — shown as a cover card
+  imageUrl    String?  // cover thumbnail
+  externalUrl String?  // link to the full gallery on your portfolio host (Pixieset, etc.)
+  isLocked    Boolean  @default(true)
+  createdAt   DateTime @default(now())
 }
 
 model Feedback {

@@ -45,7 +45,24 @@ export default async function ProfilePage() {
           </div>
         </div>
 
-        <div className="text-center text-[11px] font-mono text-muted mb-4">crimsonmoments.com</div>
+        <div className="flex items-center justify-center gap-5 mb-3">
+          <a href="mailto:info@crimsonmoments.com" className="text-[11px] text-muted">
+            Email us
+          </a>
+          <span className="text-line">·</span>
+          <a href="https://wa.me/233556118361" target="_blank" rel="noopener noreferrer" className="text-[11px] text-muted">
+            WhatsApp
+          </a>
+          <span className="text-line">·</span>
+          <a href="tel:+233556118361" className="text-[11px] text-muted">
+            Call
+          </a>
+        </div>
+        <div className="text-center text-[11px] font-mono text-muted mb-4">
+          <a href="https://crimsonmoments.com" target="_blank" rel="noopener noreferrer">
+            crimsonmoments.com
+          </a>
+        </div>
       </div>
     </div>
   );
