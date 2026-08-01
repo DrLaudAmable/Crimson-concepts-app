@@ -84,10 +84,34 @@ gh repo create crimson-concepts-app --private --source=. --push
 
 - `prisma/schema.prisma` — Client, Project, Milestone, Payment, GalleryItem, Feedback
 - `src/app/login` — client sign-in
-- `src/app/(app)/...` — authenticated screens: dashboard, timeline, gallery,
-  payments, feedback, profile (all behind session check in `(app)/layout.tsx`)
+- `src/app/(app)/...` — authenticated client screens: dashboard, timeline,
+  gallery, payments, feedback, profile (all behind session check in `(app)/layout.tsx`)
+- `src/app/admin/...` — **the studio side**, for your team (see below)
 - `src/app/api/feedback`, `src/app/api/payments` — API routes
-- `src/lib/auth.ts` — NextAuth credentials provider (bcrypt-hashed passwords)
+- `src/lib/auth.ts` — NextAuth credentials provider for clients (bcrypt-hashed passwords)
+
+## The studio side (for your team)
+
+Visit `/admin` on your deployed app. It's gated by one shared password —
+set `ADMIN_PASSWORD` in your environment variables (both locally in `.env`
+and in Vercel's Project Settings). Nothing fancy: just a form, one password,
+one cookie. Good enough for a small team; see "Not yet wired up" below for
+what to add once more than one person needs their own login.
+
+From `/admin/clients` your team can:
+- Add a new client (this is how a client's login is created — pick a
+  starting password and share it with them directly)
+- Add a project to a client (wedding, photoshoot, event, branding…)
+- Add/update timeline milestones and mark them Upcoming / Current / Done
+- Add payment lines and mark them paid (this automatically updates the
+  client's "amount paid" total, which is what drives their progress ring)
+- Add gallery categories and toggle them Locked/Visible to the client —
+  this is literally the same "still editing" state clients see, just
+  flippable with one click once a gallery's ready
+
+Everything here uses Next.js Server Actions (`src/app/admin/actions.ts`) —
+plain HTML forms that update the database directly, no separate API layer
+to maintain.
 
 ## Not yet wired up (next steps)
 
@@ -95,14 +119,14 @@ gh repo create crimson-concepts-app --private --source=. --push
   [Paystack](https://paystack.com/docs/payments/accept-payments/) supports
   Mobile Money + cards and is the natural fit; add `PAYSTACK_SECRET_KEY` and
   implement the `transaction/initialize` call there.
-- **Real image uploads** — `GalleryItem.imageUrl` is ready to store a URL.
-  Wire up direct-to-storage uploads (Vercel Blob, Cloudflare R2, or
-  Cloudinary all work well) from your studio-side tooling.
-- **Studio/admin side** — this repo is the client-facing app only. You'll
-  want a small internal tool (or just Prisma Studio / a Neon SQL editor to
-  start) for your team to update milestones, mark payments received, and
-  upload galleries. Happy to scaffold that next.
-- **Signup flow** — clients are currently created for them (e.g. by your
-  team, or via the seed script) rather than self-registering, which fits an
-  onboarding flow where you're inviting a booked client. Add a signup page
-  if you'd rather they self-serve.
+- **Real image uploads** — the admin gallery form takes a pasted image URL
+  for now. Wire up direct-to-storage uploads (Vercel Blob, Cloudflare R2, or
+  Cloudinary all work well) so your team can drag-and-drop instead of
+  hosting images elsewhere first.
+- **Per-person studio logins** — `/admin` currently uses one shared
+  password for your whole team (fine to start, but no per-person audit
+  trail). Worth upgrading to individual admin accounts once your team grows.
+- **Signup flow** — clients are currently created by your team via
+  `/admin/clients` rather than self-registering, which fits an onboarding
+  flow where you're inviting a booked client. Add a signup page if you'd
+  rather they self-serve.
