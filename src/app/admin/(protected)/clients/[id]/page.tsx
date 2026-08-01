@@ -8,7 +8,10 @@ import {
   addPayment,
   markPaymentPaid,
   addGalleryItem,
-  toggleGalleryLock
+  toggleGalleryLock,
+  addMoodboard,
+  addDocument,
+  sendNotification
 } from "@/app/admin/actions";
 
 export default async function ClientDetailPage({ params }: { params: { id: string } }) {
@@ -22,7 +25,10 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
           galleryItems: true
         },
         orderBy: { createdAt: "desc" }
-      }
+      },
+      moodboards: { orderBy: { createdAt: "desc" } },
+      documents: { orderBy: { createdAt: "desc" } },
+      notifications: { orderBy: { createdAt: "desc" }, take: 10 }
     }
   });
 
@@ -204,6 +210,61 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
           <input className="input-field" name="totalAmount" type="number" placeholder="Total amount (GHS)" required />
           <button className="pill-btn-crimson w-full">Add Project</button>
         </form>
+      </div>
+
+      <div className="card p-5 mt-6">
+        <h3 className="text-sm font-semibold mb-4">Client Extras</h3>
+
+        <Section title="Moodboards">
+          {client.moodboards.map((m) => (
+            <div key={m.id} className="text-xs py-1.5 border-b border-line last:border-0">
+              {m.title}
+            </div>
+          ))}
+          <details className="mt-3">
+            <summary className="text-xs font-semibold text-crimson cursor-pointer">+ Add moodboard</summary>
+            <form action={addMoodboard} className="space-y-2 mt-3">
+              <input type="hidden" name="clientId" value={client.id} />
+              <input className="input-field !py-2 text-sm" name="title" placeholder="Title" required />
+              <input className="input-field !py-2 text-sm" name="imageUrl" placeholder="Image URL (optional)" />
+              <input className="input-field !py-2 text-sm" name="note" placeholder="Note (optional)" />
+              <button className="pill-btn-outline w-full !py-2 text-xs">Add</button>
+            </form>
+          </details>
+        </Section>
+
+        <Section title="Documents">
+          {client.documents.map((d) => (
+            <div key={d.id} className="text-xs py-1.5 border-b border-line last:border-0">
+              {d.title}
+            </div>
+          ))}
+          <details className="mt-3">
+            <summary className="text-xs font-semibold text-crimson cursor-pointer">+ Add document</summary>
+            <form action={addDocument} className="space-y-2 mt-3">
+              <input type="hidden" name="clientId" value={client.id} />
+              <input className="input-field !py-2 text-sm" name="title" placeholder="Title, e.g. Signed Contract" required />
+              <input className="input-field !py-2 text-sm" name="url" placeholder="File URL" required />
+              <button className="pill-btn-outline w-full !py-2 text-xs">Add</button>
+            </form>
+          </details>
+        </Section>
+
+        <Section title="Notifications" last>
+          {client.notifications.map((n) => (
+            <div key={n.id} className="text-xs py-1.5 border-b border-line last:border-0">
+              {n.message}
+            </div>
+          ))}
+          <details className="mt-3">
+            <summary className="text-xs font-semibold text-crimson cursor-pointer">+ Send notification</summary>
+            <form action={sendNotification} className="space-y-2 mt-3">
+              <input type="hidden" name="clientId" value={client.id} />
+              <input className="input-field !py-2 text-sm" name="message" placeholder="Message to send" required />
+              <button className="pill-btn-outline w-full !py-2 text-xs">Send</button>
+            </form>
+          </details>
+        </Section>
       </div>
     </div>
   );

@@ -193,3 +193,44 @@ export async function toggleGalleryLock(formData: FormData) {
 
   revalidatePath(`/admin/clients/${clientId}`);
 }
+
+// ----- Moodboards -----
+export async function addMoodboard(formData: FormData) {
+  const clientId = String(formData.get("clientId") || "");
+  const title = String(formData.get("title") || "").trim();
+  const note = String(formData.get("note") || "").trim();
+  const imageUrl = String(formData.get("imageUrl") || "").trim();
+
+  if (!clientId || !title) return;
+
+  await prisma.moodboard.create({
+    data: { clientId, title, note: note || null, imageUrl: imageUrl || null }
+  });
+
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+// ----- Documents -----
+export async function addDocument(formData: FormData) {
+  const clientId = String(formData.get("clientId") || "");
+  const title = String(formData.get("title") || "").trim();
+  const url = String(formData.get("url") || "").trim();
+
+  if (!clientId || !title || !url) return;
+
+  await prisma.document.create({ data: { clientId, title, url } });
+
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+// ----- Notifications -----
+export async function sendNotification(formData: FormData) {
+  const clientId = String(formData.get("clientId") || "");
+  const message = String(formData.get("message") || "").trim();
+
+  if (!clientId || !message) return;
+
+  await prisma.notification.create({ data: { clientId, message } });
+
+  revalidatePath(`/admin/clients/${clientId}`);
+}

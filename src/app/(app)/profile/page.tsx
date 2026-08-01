@@ -1,12 +1,16 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import Link from "next/link";
 import SignOutButton from "@/components/SignOutButton";
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions);
   const userId = (session?.user as { id?: string })?.id!;
-  const client = await prisma.client.findUnique({ where: { id: userId } });
+  const [client, unreadCount] = await Promise.all([
+    prisma.client.findUnique({ where: { id: userId } }),
+    prisma.notification.count({ where: { clientId: userId, read: false } })
+  ]);
 
   const initials = client?.name?.split(" ").map((n) => n[0]).join("").slice(0, 2);
 
@@ -27,15 +31,15 @@ export default async function ProfilePage() {
         </div>
 
         <div className="card divide-y divide-line mb-4">
-          <Row label="My Bookings" />
-          <Row label="Saved Moodboards" />
-          <Row label="Contracts & Documents" />
-          <Row label="Delivery Address" />
+          <Row href="/profile/bookings" label="My Bookings" />
+          <Row href="/profile/moodboards" label="Saved Moodboards" />
+          <Row href="/profile/documents" label="Contracts & Documents" />
+          <Row href="/profile/address" label="Delivery Address" />
         </div>
 
         <div className="card divide-y divide-line mb-6">
-          <Row label="Notifications" />
-          <Row label="Refer a Friend" />
+          <Row href="/profile/notifications" label="Notifications" badge={unreadCount || undefined} />
+          <Row href="/profile/refer" label="Refer a Friend" />
           <div className="px-4 py-3.5">
             <SignOutButton />
           </div>
@@ -47,11 +51,16 @@ export default async function ProfilePage() {
   );
 }
 
-function Row({ label }: { label: string }) {
+function Row({ href, label, badge }: { href: string; label: string; badge?: number }) {
   return (
-    <div className="flex items-center justify-between px-4 py-3.5 text-sm">
+    <Link href={href} className="flex items-center justify-between px-4 py-3.5 text-sm">
       <span>{label}</span>
-      <span className="text-muted">›</span>
-    </div>
+      <span className="flex items-center gap-2">
+        {badge ? (
+          <span className="text-[10px] font-mono bg-crimson text-white rounded-pill px-2 py-0.5">{badge}</span>
+        ) : null}
+        <span className="text-muted">›</span>
+      </span>
+    </Link>
   );
 }

@@ -68,6 +68,30 @@ async function main() {
     }
   });
 
+  await prisma.moodboard.create({
+    data: {
+      clientId: client.id,
+      title: "Wedding Day — Colour & Light",
+      note: "Warm, golden-hour tones with soft natural light. Discussed at your pre-wedding consultation.",
+      imageUrl: null
+    }
+  });
+
+  await prisma.document.create({
+    data: {
+      clientId: client.id,
+      title: "Signed Service Agreement",
+      url: "https://example.com/contracts/amara-kwame-agreement.pdf"
+    }
+  });
+
+  await prisma.notification.create({
+    data: {
+      clientId: client.id,
+      message: "12 proofs from your wedding day have been uploaded for review."
+    }
+  });
+
   console.log("Seeded client:", client.email, "(password: password123)");
 }
 

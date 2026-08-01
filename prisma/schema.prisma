@@ -35,16 +35,20 @@ enum PaymentStatus {
 }
 
 model Client {
-  id           String     @id @default(cuid())
-  name         String
-  email        String     @unique
-  phone        String?
-  passwordHash String
-  city         String?
-  createdAt    DateTime   @default(now())
+  id              String     @id @default(cuid())
+  name            String
+  email           String     @unique
+  phone           String?
+  passwordHash    String
+  city            String?
+  deliveryAddress String?
+  createdAt       DateTime   @default(now())
 
-  projects     Project[]
-  feedback     Feedback[]
+  projects        Project[]
+  feedback        Feedback[]
+  moodboards      Moodboard[]
+  documents       Document[]
+  notifications   Notification[]
 }
 
 model Project {
@@ -116,4 +120,35 @@ model Feedback {
   rating    Int
   comment   String
   createdAt DateTime @default(now())
+}
+
+model Moodboard {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  title     String
+  note      String?
+  imageUrl  String?
+  createdAt DateTime @default(now())
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  title     String
+  url       String
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
 }
