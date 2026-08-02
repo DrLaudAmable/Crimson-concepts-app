@@ -22,7 +22,7 @@ export default function FeedbackForm({ projectId, projectTitle }: { projectId?: 
   return (
     <div>
       <h3 className="text-sm font-semibold text-muted mb-3">
-        Rate your {projectTitle ?? "moment"}
+        Rate your {projectTitle ?? "session"}
       </h3>
       <div className="flex gap-2 mb-4">
         {[1, 2, 3, 4, 5].map((i) => (

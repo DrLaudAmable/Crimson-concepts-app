@@ -127,14 +127,14 @@ to maintain.
   buttons driven by `GOOGLE_REVIEW_URL`, `APPLE_REVIEW_URL`,
   `BING_REVIEW_URL`. Unset ones show as greyed-out "Not set up" — add the
   real links from your business profiles when you have them.
-- **One-time code login** — discussed but not built yet; needs an email
-  or SMS sending service wired in first.
+- **Client self sign-up** — new clients can create their own account at
+  `/signup` (email/password, or "Continue with Google" once you've set up
+  `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` — see `.env.example` for the
+  Google Cloud Console steps). New accounts start inactive; they show up
+  under **Needs Attention** at the top of `/admin/clients` for your team to
+  approve with one click before the client can sign in.
 - **Referral tracking** — the Refer a Friend link is generated and
   copyable, but nothing currently records who was referred by whom.
 - **Per-person studio logins** — `/admin` currently uses one shared
   password for your whole team (fine to start, but no per-person audit
   trail). Worth upgrading to individual admin accounts once your team grows.
-- **Signup flow** — clients are currently created by your team via
-  `/admin/clients` rather than self-registering, which fits an onboarding
-  flow where you're inviting a booked client. Add a signup page if you'd
-  rather they self-serve.

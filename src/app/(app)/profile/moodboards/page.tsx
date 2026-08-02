@@ -18,7 +18,7 @@ export default async function MoodboardsPage() {
       <div className="px-6">
         {moodboards.length === 0 && (
           <p className="text-sm text-muted">
-            Nothing here yet — your studio will share style boards and inspiration for your shoot here as your moment comes together.
+            Nothing here yet — your studio will share style boards and inspiration for your shoot here as your session comes together.
           </p>
         )}
         <div className="space-y-3">

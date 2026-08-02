@@ -16,7 +16,11 @@ export default async function PaymentsPage() {
     orderBy: { createdAt: "desc" }
   });
 
-  const remaining = (project?.totalAmount ?? 0) - (project?.amountPaid ?? 0);
+  const total = project?.totalAmount ?? 0;
+  const paid = project?.amountPaid ?? 0;
+  const remaining = total - paid;
+  const percent = total > 0 ? Math.round((paid / total) * 100) : 0;
+  const fullyPaid = remaining <= 0 && total > 0;
 
   return (
     <div>
@@ -26,12 +30,52 @@ export default async function PaymentsPage() {
       </header>
 
       <div className="px-6">
-        <div className="card p-5 flex items-center justify-between mb-5">
-          <SummaryCol label="Total" value={fmt(project?.totalAmount ?? 0)} />
-          <div className="w-px h-9 bg-line" />
-          <SummaryCol label="Paid" value={fmt(project?.amountPaid ?? 0)} accent />
-          <div className="w-px h-9 bg-line" />
-          <SummaryCol label="Remaining" value={fmt(remaining)} />
+        <div className="grid grid-cols-2 gap-2.5 mb-5">
+          <StatCard
+            label="Total"
+            value={`GHS ${fmt(total)}`}
+            tone="neutral"
+            icon={
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <rect x="2.5" y="5" width="15" height="10.5" rx="2" stroke="#141110" strokeWidth="1.5" />
+                <path d="M2.5 8.5h15" stroke="#141110" strokeWidth="1.5" />
+              </svg>
+            }
+          />
+          <StatCard
+            label="Paid"
+            value={`GHS ${fmt(paid)}`}
+            tone="good"
+            tag={fullyPaid ? "Fully paid" : `${percent}%`}
+            icon={
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5l4 4 8-9" stroke="#2f7a4f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            }
+          />
+          <StatCard
+            label="Remaining"
+            value={`GHS ${fmt(remaining)}`}
+            tone={remaining > 0 ? "attention" : "good"}
+            tag={remaining > 0 ? "Due" : "Cleared"}
+            icon={
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7.3" stroke="#a4293a" strokeWidth="1.5" />
+                <path d="M10 6.5v4l2.8 1.7" stroke="#a4293a" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            }
+          />
+          <StatCard
+            label="Progress"
+            value={`${percent}%`}
+            tone="brand"
+            icon={
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7.3" stroke="#cead77" strokeWidth="1.5" />
+                <path d="M10 2.7a7.3 7.3 0 010 14.6" stroke="#a4293a" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            }
+          />
         </div>
 
         <button className="pill-btn-crimson w-full mb-8">Make a Payment</button>
@@ -57,11 +101,44 @@ export default async function PaymentsPage() {
   );
 }
 
-function SummaryCol({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
+const toneStyles: Record<string, { bg: string; tagBg: string; tagText: string }> = {
+  neutral: { bg: "#f3ede4", tagBg: "#ece4d8", tagText: "#6d635c" },
+  good: { bg: "#e7f4ec", tagBg: "#d5ecdd", tagText: "#2f7a4f" },
+  attention: { bg: "#fbecee", tagBg: "#f6d9dd", tagText: "#a4293a" },
+  brand: { bg: "#fbf3e4", tagBg: "#f2e2bd", tagText: "#8a6a1f" }
+};
+
+function StatCard({
+  label,
+  value,
+  icon,
+  tone,
+  tag
+}: {
+  label: string;
+  value: string;
+  icon: React.ReactNode;
+  tone: "neutral" | "good" | "attention" | "brand";
+  tag?: string;
+}) {
+  const styles = toneStyles[tone];
   return (
-    <div>
-      <div className="text-[10.5px] text-muted mb-1">{label}</div>
-      <div className={`font-mono text-lg ${accent ? "text-crimson" : "text-ink"}`}>{value}</div>
+    <div className="card p-4">
+      <div className="flex items-center justify-between mb-3">
+        <div className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: styles.bg }}>
+          {icon}
+        </div>
+        {tag && (
+          <span
+            className="text-[9.5px] font-mono font-medium rounded-pill px-2 py-0.5"
+            style={{ background: styles.tagBg, color: styles.tagText }}
+          >
+            {tag}
+          </span>
+        )}
+      </div>
+      <div className="font-mono text-base text-ink mb-0.5">{value}</div>
+      <div className="text-[11px] text-muted">{label}</div>
     </div>
   );
 }

@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Crimson Concepts — Client Portal",
-  description: "Immortalizing your special moments. Track your moments, gallery, and payments."
+  description: "Immortalizing your special moments. Track your sessions, gallery, and payments."
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

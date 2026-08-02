@@ -14,7 +14,7 @@ export default async function AddressPage() {
       <SubpageHeader eyebrow="Account" title="Delivery Address" />
       <div className="px-6">
         <p className="text-xs text-muted mb-5">
-          Where should we send printed albums or physical deliverables for your moments?
+          Where should we send printed albums or physical deliverables for your sessions?
         </p>
         <form action={updateDeliveryAddress} className="space-y-4">
           <textarea

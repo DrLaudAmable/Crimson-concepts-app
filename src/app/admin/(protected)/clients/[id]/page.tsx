@@ -48,8 +48,14 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
 
   return (
     <div>
-      <Link href="/admin/clients" className="text-xs text-muted mb-4 inline-block">
-        ‹ All Clients
+      <Link
+        href="/admin/clients"
+        className="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center shadow-card mb-5"
+        aria-label="Back to all clients"
+      >
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+          <path d="M12 4L6 10l6 6" stroke="#141110" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </Link>
 
       <div className="flex items-start justify-between mb-6">
@@ -82,7 +88,7 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
             <input type="hidden" name="clientId" value={client.id} />
             <ConfirmButton
               label="Delete Client"
-              confirmText={`Permanently delete ${client.name} and everything attached to them — moments, payments, gallery, documents? This cannot be undone.`}
+              confirmText={`Permanently delete ${client.name} and everything attached to them — sessions, payments, gallery, documents? This cannot be undone.`}
               className="text-[11px] text-muted underline"
             />
           </form>
@@ -116,7 +122,7 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
                 <input type="hidden" name="projectId" value={project.id} />
                 <input type="hidden" name="clientId" value={client.id} />
                 <ConfirmButton
-                  label="Delete moment"
+                  label="Delete session"
                   confirmText={`Delete "${project.title}" and everything in it — timeline, payments, gallery? This can't be undone.`}
                   className="text-[10.5px] text-muted underline"
                 />
@@ -278,10 +284,10 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
       ))}
 
       <div className="card p-5">
-        <h3 className="text-sm font-semibold mb-4">Add a New Moment</h3>
+        <h3 className="text-sm font-semibold mb-4">Add a New Session</h3>
         <form action={createProject} className="space-y-3">
           <input type="hidden" name="clientId" value={client.id} />
-          <input className="input-field" name="title" placeholder="Moment title, e.g. Amara & Kwame" required />
+          <input className="input-field" name="title" placeholder="Session title, e.g. Amara & Kwame" required />
           <div className="grid grid-cols-2 gap-3">
             <select name="type" className="input-field" defaultValue="WEDDING">
               <option value="WEDDING">Wedding</option>
@@ -294,7 +300,7 @@ export default async function ClientDetailPage({ params }: { params: { id: strin
           </div>
           <input className="input-field" name="location" placeholder="Location (optional)" />
           <input className="input-field" name="totalAmount" type="number" placeholder="Total amount (GHS)" required />
-          <button className="pill-btn-crimson w-full">Add Moment</button>
+          <button className="pill-btn-crimson w-full">Add Session</button>
         </form>
       </div>
 

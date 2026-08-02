@@ -16,7 +16,7 @@ export default async function TimelinePage() {
   return (
     <div>
       <header className="pt-16 pb-5 px-6">
-        <div className="text-[11px] font-mono text-crimson font-medium mb-1">Moment Journey</div>
+        <div className="text-[11px] font-mono text-crimson font-medium mb-1">Session Journey</div>
         <h1 className="font-display text-2xl">Timeline</h1>
       </header>
 
