@@ -6,7 +6,7 @@ export default function Logomark({ size = 44 }: { size?: number }) {
       alt="Crimson Concepts"
       width={size}
       height={size}
-      className="rounded-2xl object-cover flex-shrink-0"
+      className="object-contain flex-shrink-0"
       style={{ width: size, height: size }}
     />
   );

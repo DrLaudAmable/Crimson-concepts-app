@@ -112,9 +112,16 @@ export default function SignupForm({ googleEnabled }: { googleEnabled: boolean }
 
         {error && <p className="text-sm text-crimson-dark">{error}</p>}
 
-        <button type="submit" disabled={loading} className="pill-btn w-full mt-2">
-          {loading ? "Creating account…" : "Create Account"}
-        </button>
+        <div className="flex justify-center mt-2">
+          <button type="submit" disabled={loading} className="pill-btn inline-flex items-center gap-2.5">
+            {loading ? "Creating account…" : "Create Account"}
+            {!loading && (
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke="#faf6f0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+          </button>
+        </div>
       </form>
 
       <p className="text-center text-sm text-muted mt-8">

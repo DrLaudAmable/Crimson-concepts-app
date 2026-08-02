@@ -22,25 +22,16 @@ export default function SplashPage() {
   }, [status]);
 
   return (
-    <main
-      className="min-h-screen flex flex-col items-center justify-center max-w-md mx-auto"
-      style={{ background: "radial-gradient(120% 100% at 50% 30%, #9c2f3c 0%, #6e1f2a 45%, #0d0a08 100%)" }}
-    >
-      <div className="animate-[splashIn_0.7s_ease-out]">
+    <main className="min-h-screen flex flex-col items-center justify-center max-w-md mx-auto bg-black">
+      <div className="animate-[splashPop_0.9s_cubic-bezier(0.16,1,0.3,1)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/logo-icon.png"
-          alt="Crimson Concepts"
-          className="w-24 h-24 rounded-[28px] shadow-2xl"
-        />
-      </div>
-      <div className="mt-6 text-cream/80 text-[11px] font-mono tracking-[0.2em]">
-        IMMORTALIZING YOUR SPECIAL MOMENTS
+        <img src="/images/logo-icon.png" alt="Crimson Concepts" className="w-28 h-28" />
       </div>
       <style>{`
-        @keyframes splashIn {
-          from { opacity: 0; transform: scale(0.85); }
-          to { opacity: 1; transform: scale(1); }
+        @keyframes splashPop {
+          0% { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+          60% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+          100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
       `}</style>
     </main>

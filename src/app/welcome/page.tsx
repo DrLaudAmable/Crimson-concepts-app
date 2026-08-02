@@ -73,9 +73,14 @@ export default function WelcomePage() {
             ))}
           </div>
 
-          <button onClick={next} className="pill-btn w-full">
-            {index === slides.length - 1 ? "Get Started" : "Continue"}
-          </button>
+          <div className="flex justify-center">
+            <button onClick={next} className="pill-btn inline-flex items-center gap-2.5">
+              {index === slides.length - 1 ? "Get Started" : "Continue"}
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke="#faf6f0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </main>

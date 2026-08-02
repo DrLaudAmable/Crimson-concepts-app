@@ -78,7 +78,19 @@ export default async function PaymentsPage() {
           />
         </div>
 
-        <button className="pill-btn-crimson w-full mb-8">Make a Payment</button>
+        <div className="flex justify-center mb-8">
+          <a
+            href="https://crimsonmoments.com/payment"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill-btn-crimson inline-flex items-center gap-2.5"
+          >
+            Make a Payment
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </div>
 
         <h3 className="text-sm font-semibold text-muted mb-3">History</h3>
         <div className="card divide-y divide-line">

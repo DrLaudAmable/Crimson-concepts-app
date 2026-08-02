@@ -21,7 +21,7 @@ const config: Config = {
         muted: "#8a8078"
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "serif"],
+        display: ["var(--font-manrope)", "sans-serif"],
         sans: ["var(--font-manrope)", "sans-serif"],
         mono: ["var(--font-plexmono)", "monospace"]
       },
